@@ -1,0 +1,104 @@
+<!-- ✅ Updated home.html with "In/Out" button -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-buttons button {
+            background-color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .nav-buttons button:hover {
+            background-color: #ddd;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        .request-box {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 300px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .request-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2>Student Portal</h2>
+        <div class="nav-buttons">
+            <button onclick="window.location.href='/inout'">In/Out</button>
+            <button onclick="window.location.href='/attendance'">Attendance +</button>
+            <button onclick="window.location.href='/profile'">Profile</button>
+            <button onclick="window.location.href='/logout'">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="request-box" onclick="window.location.href='/reqallo'">
+            Room Allocation Request
+        </div>
+        <div class="request-box" onclick="window.location.href='/chat/'">
+            Community Chat
+        </div>
+        <div class="request-box" onclick="window.location.href='/complaint'">
+            Complaint
+        </div>
+        <div class="request-box">
+            <a href="{{ url_for('chatbot.chatbot_page') }}" target="_blank" style="color: blue;">
+                <button type="button">Chat with Hostel Bot</button>
+            </a>
+        </div>
+        <div class="request-box" onclick="window.location.href='/outpass'">
+            OutPass Request
+        </div>
+    </div>
+</body>
+</html>

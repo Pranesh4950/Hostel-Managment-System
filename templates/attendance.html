@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-buttons button {
+            background-color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .nav-buttons button:hover {
+            background-color: #ddd;
+        }
+
+        .container {
+            margin: 50px auto;
+            width: 350px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="file"], button {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Attendance Portal</h2>
+    <div class="nav-buttons">
+        <button onclick="window.location.href='/home'">Home</button>
+        <button onclick="window.location.href='/logout'">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+    <form method="POST" enctype="multipart/form-data">
+        <label>Select image:</label><br>
+        <input type="file" name="image" accept="image/*"><br><br>
+
+        <button type="submit">Submit Attendance</button>
+    </form>
+
+    {% if message %}
+    <div class="message">{{ message }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>

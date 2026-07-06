@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .register-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 380px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .register-box h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .register-box input[type="text"],
+        .register-box input[type="email"],
+        .register-box input[type="password"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            transition: 0.3s ease-in-out;
+            outline: none;
+        }
+
+        .register-box input::placeholder {
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+        }
+
+        .register-box input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+        }
+
+        .register-box button {
+            padding: 12px 25px;
+            margin-top: 20px;
+            background: #43cea2;
+            background: linear-gradient(to right, #185a9d, #43cea2);
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .register-box button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            box-shadow: 0 4px 15px rgba(67, 206, 162, 0.4);
+        }
+
+        .register-box p {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register-box a {
+            color: #00ffe0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .register-box a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+        <h2>Register</h2>
+        <form method="POST" action="/register">
+            <input type="text" name="wardenInt" placeholder="Warden ID" required><br>
+            <input type="text" name="wardenName" placeholder="Warden Name" required><br>
+            <input type="text" name="mobile" placeholder="Mobile" required><br>
+            <input type="email" name="email" placeholder="Email" required><br>
+            <input type="password" name="password1" placeholder="Password" required><br>
+            <input type="password" name="password2" placeholder="Confirm Password" required><br>
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+</body>
+</html>

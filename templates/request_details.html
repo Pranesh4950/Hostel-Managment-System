@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outpass Request Details</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e0f7fa, #fce4ec);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        h2 {
+            margin-top: 40px;
+            font-size: 2.5rem;
+            color: #880e4f;
+            animation: fadeInDown 1s ease;
+        }
+
+        .details-box {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            margin-top: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            width: 90%;
+            max-width: 600px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .details-box p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .details-box strong {
+            color: #4a148c;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 24px;
+            background-color: #7b1fa2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 6px 15px rgba(123, 31, 162, 0.3);
+        }
+
+        button:hover {
+            background-color: #6a1b9a;
+            transform: translateY(-2px);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Outpass Request Details</h2>
+
+    <div class="details-box">
+        <p><strong>Student ID:</strong> {{ request_data.stu_id }}</p>
+        <p><strong>Name:</strong> {{ request_data.name }}</p>
+        <p><strong>In Date:</strong> {{ request_data.in_date }}</p>
+        <p><strong>Out Date:</strong> {{ request_data.out_date }}</p>
+        <p><strong>In Time:</strong> {{ request_data.in_time }}</p>
+        <p><strong>Out Time:</strong> {{ request_data.out_time }}</p>
+        <p><strong>Place:</strong> {{ request_data.place }}</p>
+        <p><strong>Student Mobile:</strong> {{ request_data.stu_mobile }}</p>
+        <p><strong>Parent Mobile:</strong> {{ request_data.parent_mobile }}</p>
+
+        <form action="{{ url_for('grant_request', stu_id=request_data.stu_id) }}" method="post">
+            <button type="submit">Grant Request</button>
+        </form>
+
+        <br>
+        <a href="{{ url_for('view_requests') }}">
+            <button>Back to Requests</button>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .app-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button {
+            background: #ff9800;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 8px 12px;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #e68900;
+        }
+
+        .container {
+            margin-top: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            font-size: 28px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            margin: 0 0 15px 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            justify-items: center;
+        }
+
+        .box {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            width: 180px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+            justify-items: center;
+        }
+
+        .calendar-day {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            line-height: 40px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            color: white;
+        }
+
+        .calendar-day.present {
+            background-color: #4caf50;
+        }
+
+        .calendar-day.absent {
+            background-color: #f44336;
+        }
+
+        .calendar-day.upcoming {
+            background-color: #9e9e9e;
+        }
+
+        .legend {
+            display: inline-block;
+            width: 80px;
+            padding: 5px;
+            margin-right: 10px;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .legend.present { background-color: #4caf50; }
+        .legend.absent { background-color: #f44336; }
+        .legend.upcoming { background-color: #9e9e9e; }
+
+        /* In/Out History */
+        .history-entry {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin: 10px auto;
+            width: 300px;
+            border-radius: 8px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .in-status {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .out-status {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- App Bar -->
+    <div class="app-bar">
+        <button class="back-button" onclick="window.location.href='/home'">⬅ Back</button>
+        <h2>Profile Page</h2>
+        <div style="width: 50px;"></div>
+    </div>
+
+    <!-- Student Details -->
+    <div class="container">
+        <h2>Student Details</h2>
+        <div class="grid-container">
+            <div class="box"><strong>Name:</strong> {{ user['name'] }}</div>
+            <div class="box"><strong>Gender:</strong> {{ user['gender'] }}</div>
+            <div class="box"><strong>Reg No:</strong> {{ user['reg_no'] }}</div>
+            <div class="box"><strong>Year:</strong> {{ user['year'] }}</div>
+            <div class="box"><strong>Digital ID:</strong> {{ user['digital_no'] }}</div>
+            <div class="box"><strong>Hostel No:</strong> {{ user['hostel_no'] }}</div>
+            <div class="box"><strong>Room No:</strong> {{ user['room_no'] }}</div>
+        </div>
+    </div>
+
+    <!-- Attendance Calendar -->
+    <div class="container" style="margin-top: 40px;">
+        <h2>Attendance - {{ month_name }} {{ year }}</h2>
+        <div class="calendar-grid">
+            {% for day in calendar_days %}
+                <div class="calendar-day {{ day.status }}">{{ day.day }}</div>
+            {% endfor %}
+        </div>
+        <div style="margin-top: 10px;">
+            <span class="legend present">Present</span>
+            <span class="legend absent">Absent</span>
+            <span class="legend upcoming">Upcoming</span>
+        </div>
+    </div>
+
+    <!-- In/Out History -->
+    <div class="container" style="margin-top: 40px;">
+        <h2>In/Out History</h2>
+        {% if inout_history %}
+            {% for entry in inout_history %}
+                <div class="history-entry">
+                    <span>{{ entry['Time'].strftime("%Y-%m-%d %H:%M:%S") }}</span>
+                    {% if entry['in_status'] == 1 %}
+                        <span class="in-status">IN</span>
+                    {% elif entry['out_status'] == 1 %}
+                        <span class="out-status">OUT</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No history available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Pending Complaints -->
+    <div class="container" style="margin-top: 40px;">
+        <h2>Pending Complaints</h2>
+        {% if complaints %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; padding: 10px;">
+                {% for comp in complaints %}
+                    <div class="box" style="text-align: left;">
+                        <strong>Name:</strong> {{ comp.name }}<br>
+                        <strong>Room No:</strong> {{ comp.room_no }}<br>
+                        <strong>Category:</strong> {{ comp.category }}<br>
+                        <strong>Complaint:</strong><br>{{ comp.complaint_text }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No pending complaints.</p>
+        {% endif %}
+    </div>
+
+
+</body>
+</html>

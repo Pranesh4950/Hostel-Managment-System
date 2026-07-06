@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warden Chat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: #f0f2f5;
+        }
+
+        .appbar {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .chat-container {
+            max-width: 70%;
+            margin: 30px auto 80px auto;
+            padding: 20px;
+            height: 70vh;
+            overflow-y: auto;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-box {
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin: 10px 0;
+            width: fit-content;
+            max-width: 70%;
+            animation: fadeIn 0.5s ease-in-out;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .message-box:hover {
+            transform: scale(1.02);
+        }
+
+        .current-user {
+            background-color: #4CAF50;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .student {
+            background-color: #d4edda;
+            align-self: flex-start;
+        }
+
+        .warden {
+            background-color: #f8d7da;
+            align-self: flex-start;
+        }
+
+        .username {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .message-text {
+            margin-bottom: 8px;
+        }
+
+        .timestamp {
+            font-size: 0.75em;
+            color: #555;
+            text-align: right;
+        }
+
+        .input-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            padding: 15px 10%;
+            background-color: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .input-bar input {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            outline: none;
+            margin-right: 10px;
+        }
+
+        .input-bar button {
+            padding: 12px 20px;
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .input-bar button:hover {
+            background: linear-gradient(to right, #5f67d0, #9ca1ff);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="appbar">Warden Chat Room</div>
+
+    <div class="chat-container" id="chat-box"></div>
+
+    <form class="input-bar" id="chat-form">
+        <input type="text" name="message" id="message-input" placeholder="Type your message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+    <script>
+        function fetchMessages() {
+            fetch('/chat/messages')
+                .then(response => response.json())
+                .then(data => {
+                    const chatBox = document.getElementById("chat-box");
+                    chatBox.innerHTML = '';
+                    data.forEach(chat => {
+                        const div = document.createElement("div");
+                        let cls = chat.userName === "{{ session['user_name'] }}" ? 'current-user' : (chat.warden == 1 ? 'warden' : 'student');
+                        div.className = `message-box ${cls}`;
+                        div.innerHTML = `
+                            <div class="username">${chat.userName}</div>
+                            <div class="message-text">${chat.message}</div>
+                            <div class="timestamp">${chat.dateTime}</div>
+                        `;
+                        chatBox.appendChild(div);
+                    });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                });
+        }
+
+        document.getElementById("chat-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const input = document.getElementById("message-input");
+            fetch("/chat/send", {
+                method: "POST",
+                body: new URLSearchParams({ message: input.value }),
+                headers: { "Content-Type": "application/x-www-form-urlencoded" }
+            }).then(response => {
+                if (response.ok) {
+                    input.value = "";
+                    fetchMessages();
+                }
+            });
+        });
+
+        setInterval(fetchMessages, 1500);
+        fetchMessages();
+    </script>
+</body>
+</html>

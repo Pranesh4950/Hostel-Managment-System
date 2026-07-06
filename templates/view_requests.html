@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Outpass Requests</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e3f2fd, #f9fbe7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            margin-top: 40px;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1a237e;
+            animation: fadeIn 1s ease;
+        }
+
+        table {
+            width: 90%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3949ab;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        td {
+            background-color: #ffffff;
+        }
+
+        tr:not(:first-child):hover td {
+            background-color: #e8eaf6;
+            transition: 0.3s;
+        }
+
+        a {
+            color: #1a237e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            margin: 40px 0;
+            padding: 12px 24px;
+            background-color: #3949ab;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: #303f9f;
+        }
+
+        p {
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Outpass Requests</h2>
+    
+    {% if requests %}
+    <table>
+        <tr>
+            <th>Student ID</th>
+        </tr>
+        {% for request in requests %}
+        <tr>
+            <td>
+                <a href="{{ url_for('request_details', stu_id=request.stu_id) }}">{{ request.stu_id }}</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No outpass requests found.</p>
+    {% endif %}
+
+</body>
+</html>
